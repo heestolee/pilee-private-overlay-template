@@ -1,0 +1,27 @@
+{
+  "name": "pilee-private-overlay-template",
+  "version": "0.1.0",
+  "description": "Public-safe template for a private/local pilee overlay package.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "keywords": [
+    "pi-package",
+    "pilee",
+    "private-overlay",
+    "template"
+  ],
+  "scripts": {
+    "check": "npm run check:skills && npm run check:profiles",
+    "check:skills": "node scripts/check-skills.mjs",
+    "check:profiles": "node -e \"JSON.parse(require('node:fs').readFileSync('pi/profiles/acme-workflows.json','utf8')); console.log('profile json ok')\""
+  },
+  "pi": {
+    "skills": [
+      "pi/skills"
+    ],
+    "prompts": [
+      "pi/prompts"
+    ]
+  }
+}

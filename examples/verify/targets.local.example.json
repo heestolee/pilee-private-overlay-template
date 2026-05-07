@@ -1,0 +1,10 @@
+{
+  "targets": {
+    "local-web": {
+      "baseUrl": "http://localhost:3000"
+    },
+    "preview-web": {
+      "baseUrlPattern": "https://pull-request-{prNumber}.preview.example.com/"
+    }
+  }
+}

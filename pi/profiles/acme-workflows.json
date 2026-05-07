@@ -1,0 +1,73 @@
+{
+  "worktree": {
+    "repos": [
+      {
+        "name": "acme-app",
+        "displayName": "ACME App",
+        "match": {
+          "registeredNames": ["acme-app"],
+          "rootBasenames": ["acme-app"],
+          "remoteIncludes": ["github.com/acme/acme-app"]
+        },
+        "rootDir": "{home}/.pi/worktrees/acme-app",
+        "baseBranch": "main",
+        "productionBranch": "production",
+        "branchPrefix": "feature",
+        "gate": {
+          "requireParentPanel": true,
+          "hotfixRequiresExplicitBase": true,
+          "hotfixHint": "Use --hotfix for production-based hotfix worktrees."
+        },
+        "bootstrap": {
+          "enabled": true,
+          "defaultDomains": ["root"],
+          "implementationPromptRegex": "(?i)(implement|fix|validate|test|build)",
+          "exploratoryPromptRegex": "(?i)(investigate|check|look into|explore)",
+          "domains": [
+            {
+              "name": "root",
+              "label": "root dependencies",
+              "marker": "node_modules/.bin/eslint",
+              "command": "npm install",
+              "cwd": "."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "artifactBrowser": {
+    "worktreeRoots": [
+      {
+        "repo": "acme-app",
+        "path": "{home}/.pi/worktrees/acme-app"
+      }
+    ],
+    "workspacePiDirTemplates": [
+      "{home}/.pi/agent/sessions/{workspace}"
+    ],
+    "piSessionDirTemplates": [
+      "{home}/.pi/agent/sessions/{repo}/{workspace}"
+    ],
+    "defaultRepo": "acme-app"
+  },
+  "preflight": {
+    "match": {
+      "remoteIncludes": ["github.com/acme/acme-app"]
+    },
+    "baseBranchCandidates": ["origin/main", "main"],
+    "checks": [
+      {
+        "name": "unit tests",
+        "command": "npm test -- --runInBand",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "triggerRegexes": ["(?i)(test|validation|preflight)"]
+      }
+    ]
+  },
+  "retro": {
+    "reportDir": "{home}/reports/acme",
+    "uploadScript": "{home}/scripts/acme-upload-report.py"
+  }
+}

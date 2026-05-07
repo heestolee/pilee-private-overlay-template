@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.local.json
+*.local.md
+*.secret.json
+.context/
+.pi/local/
+reports/

@@ -1,0 +1,12 @@
+{
+  "accounts": {
+    "admin": {
+      "username": "admin@example.com",
+      "passwordRef": "keychain:acme.verify.admin"
+    },
+    "partner": {
+      "username": "partner@example.com",
+      "passwordRef": "keychain:acme.verify.partner"
+    }
+  }
+}
